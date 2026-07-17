@@ -279,4 +279,25 @@
   .hero__card--methods {
     height: 200px;
   }
+
+  .Circle {
+    width: 13px;
+    height: 13px;
+  }
+
+  .card__number .dots {
+    gap: 2px;
+  }
+
+  .card__footer {
+    padding: 16px 10px;
+  }
+
+  .card__top {
+    margin: 16px 8px;
+
+    .Icon {
+      height: 35px;
+    }
+  }
 }
