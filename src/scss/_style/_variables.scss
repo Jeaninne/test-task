@@ -1,0 +1,77 @@
+
+$color-white:        #FFFFFF;
+$color-black:        #0E0F11;
+$color-grey-light:   #EEF2F6;
+$color-grey:         #DAE1E7;
+$color-purple:       #714EFF;
+$color-green-bright: #0CFFC4;
+$color-blue: #081C45;
+
+$color-green:        #00B67A;
+$color-dark-start:   #34383F;
+$color-dark-end:     #0E0F11;
+$color-light-start:  #FFFFFF;
+$color-light-end:    #EDEFF3;
+$color-grey-start:   #F0F2F5;
+$color-grey-end:     #E0E6EB;
+
+$color-purple-10: rgba($color-purple, 0.1);
+$color-purple-20: rgba($color-purple, 0.2);
+$color-green-10:  rgba($color-green, 0.1);
+$color-green-20:  rgba($color-green, 0.2);
+$color-white-10:  rgba($color-white, 0.1);
+$color-white-20:  rgba($color-white, 0.2);
+$color-white-50:  rgba($color-white, 0.5);
+$color-white-70:  rgba($color-white, 0.7);
+$color-black-70:  rgba($color-black, 0.7);
+$color-black-50:  rgba($color-black, 0.5);
+$color-black-30:  rgba($color-black, 0.3);
+$color-black-15:  rgba($color-black, 0.15);
+$color-blue-20:  rgba($color-blue, 0.2);
+
+$gradient-dark:  linear-gradient(135deg, $color-dark-start, $color-dark-end);
+$gradient-light: linear-gradient(135deg, $color-light-start, $color-light-end);
+$gradient-grey:  linear-gradient(135deg, $color-grey-start, $color-grey-end);
+
+$color-bg: $color-white;
+$color-text-primary: $color-black;
+$color-text-secondary: $color-white;
+$color-accent: $color-green;
+$color-accent-bg: rgba($color-green, 0.1);
+$color-accent-border: rgba($color-green, 0.2);
+
+:root {
+  --color-bg: #{$color-bg};
+  --color-bg-secondary: #{$color-white-70};
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-active: #{$color-purple};
+  --color-accent: #{$color-accent};
+  --color-accent-bg: #{$color-accent-bg};
+  --color-accent-border: #{$color-accent-border};
+  --color-card: #{$color-grey-light};
+
+  --color-text-description: #{$color-black-70};
+
+  --color-button-disabled: #{$color-grey};
+  --color-button-primary: #{$color-black};
+  --color-button-primary-hover: #{$color-text-primary};
+  --color-button-secondary: #{$color-white};
+  --color-button-secondary-hover: #{$color-text-secondary};
+  --color-button-border: #{$color-grey};
+
+  --color-nav-button: #{$color-white-50};
+  --color-nav-button-hover: #{$color-bg};
+  --color-nav-button-hover-text: #{$color-black-50};
+  --color-overlay: #{$color-blue-20};
+
+  --footer-heading-color: #{$color-black-30};
+  --footer-link-hover-color: #{$color-green};
+  --footer-divider-color: #{$color-black-15};
+  --footer-icon-color: #{$color-accent};
+  --footer-muted-color: #{$color-black-30};
+
+  --gradient-dark: #{$gradient-dark};
+  --gradient-light: #{$gradient-light};
+  --gradient-grey: #{$gradient-grey};
+}

@@ -1,0 +1,20 @@
+.TestName {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-image:
+    url('/img/Gradient_BG_top.svg'),
+    url('/img/Gradient_BG_bottom.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position: right top, center bottom;
+  background-size: clamp(220px, 45vw, 900px) auto, 100% min(32.85vw, 365px);
+  display: flex;
+  flex-direction: column;
+}
+
+.Content {
+  flex-grow: 1;
+}
+
+.TestName > main {
+  display: contents;
+}

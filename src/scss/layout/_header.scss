@@ -1,0 +1,25 @@
+$breakpoint-mobile: 560px;
+
+.Header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 24px 40px;
+
+  &__logo-small {
+    display: none;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 16px;
+
+    .Header__logo {
+      display: none;
+    }
+
+    .Header__logo-small {
+      display: block;
+    }
+  }
+}

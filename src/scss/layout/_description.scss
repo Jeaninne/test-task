@@ -1,0 +1,282 @@
+@use "../_style/typography" as *;
+
+.Description {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 48px 40px;
+
+  &_top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "cta         ."
+    ".           description";
+    column-gap: 40px;
+    row-gap: 0;
+    margin: 20px 0 40px;
+  }
+
+  .Button {
+    grid-area: cta;
+  }
+
+  .body-1 {
+    grid-area: description;
+    align-self: start;
+    max-width: 440px;
+    margin: 0;
+    color: var(--color-text-description);
+  }
+
+  .h1 {
+    margin: 0 0 40px;
+  }
+}
+
+.hero__grid {
+  column-count: 4;
+  column-gap: 24px;
+}
+
+.hero__card {
+  break-inside: avoid;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__card--stat {
+  background: var(--color-card);
+  height: 308px;
+  padding: 32px;
+}
+
+.hero__card--media {
+  aspect-ratio: 1 / 1.05;
+}
+
+.hero__card--media .Media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero__card--gradient {
+  aspect-ratio: 1 / 1.05;
+  background-color: var(--color-card);
+  background-image: url('/img/Gradient_BG_1.svg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: auto;
+  position: relative;
+}
+
+.hero__card--methods {
+  background: var(--color-active);
+  height: 308px;
+  justify-content: center;
+}
+
+.hero__spacer {
+  break-inside: avoid;
+  break-after: avoid;
+  visibility: hidden;
+}
+
+.hero__spacer--a {
+  height: 80px;
+}
+
+.hero__spacer--b {
+  height: 40px;
+}
+
+.hero__spacer--c {
+  height: 120px;
+}
+
+.card__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: var(--color-bg);
+
+  &-svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.card__body {
+  margin-top: auto;
+}
+
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px;
+}
+
+.card__footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 114px;
+  background: var(--footer-overlay);
+  padding: 19px 24px 27px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card__toggle {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.card__toggle .Circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.card__toggle .Circle:first-child {
+  opacity: 0.9;
+}
+
+.card__toggle .Circle:last-child {
+  opacity: 0.6;
+  margin-left: -12px;
+}
+
+.card__number {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card__number .dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card__number .group {
+  display: flex;
+  gap: 5px;
+}
+
+.card__number .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.card__number .last4 {
+  margin-left: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.card__value {
+  @extend %h3;
+
+  margin: 0;
+  line-height: 1.3;
+}
+
+.card__caption {
+  @extend %body-2;
+
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1199px) {
+  .hero__grid {
+    column-count: 3;
+  }
+
+  .hero__spacer--c {
+    display: none;
+  }
+}
+
+@media (max-width: 885px) {
+  .hero__grid {
+    column-count: 2;
+  }
+
+  .hero__spacer--b {
+    display: none;
+  }
+
+  .hero__spacer--a {
+    height: 50px;
+  }
+
+  .Description_top {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "description"
+      "cta";
+    row-gap: 20px;
+    margin: 20px 0 40px;
+  }
+
+  .hero__card--stat {
+    padding: 18px;
+  }
+
+  .card__icon {
+    width: 56px;
+    height: 56px;
+
+    &-svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .Description {
+    padding: 32px 20px 56px;
+
+    .body-1 {
+      max-width: none;
+    }
+  }
+
+  .hero__grid {
+    column-count: 2;
+    column-gap: 16px;
+  }
+
+  .hero__card {
+    margin-bottom: 16px;
+  }
+
+  .hero__card--stat {
+    height: 216px;
+  }
+
+  .hero__card--methods {
+    height: 200px;
+  }
+}

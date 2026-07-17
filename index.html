@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <script>
+    if (localStorage.getItem("site-unlocked") !== "true") {
+      location.replace("/password.html?redirect=" + encodeURIComponent(location.pathname));
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments Platform — Payment Innovation for Your Business</title>
+  <meta name="description" content="All-in-one payment platform for online, mobile, and in-store transactions — credit cards, digital wallets, and alternative payment methods, integrated in one place.">
+  <link rel="icon" type="image/svg+xml" href="/img/icons/Logo_small.svg">
+  <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+
+<body>
+  <div class="TestName">
+    <load src="src/html/sections/header.html" />
+    <main>
+      <load src="src/html/sections/content.html" />
+    </main>
+    <load src="src/html/sections/footer.html" />
+  </div>
+
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+
+</html>

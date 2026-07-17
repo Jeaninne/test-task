@@ -1,0 +1,129 @@
+.Features {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+
+  .h2 {
+    max-width: 85%;
+    margin: 0 auto 20px;
+  }
+
+  .Button {
+    margin-top: 32px;
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .Features {
+    text-align: left;
+
+    .h2 {
+      max-width: 100%;
+    }
+  }
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 40px 0;
+  flex-wrap:wrap;
+}
+
+.panel-wrapper{
+  position:relative;
+}
+
+.panel {
+  display:none;
+  gap: 64px;
+  background: var(--color-card);
+  border-radius: 28px;
+  padding: 16px;
+  text-align: left;
+
+  &.is-active{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .body-2 {
+    color: var(--color-text-description);
+    margin:0 0 16px;
+  }
+}
+
+.panel-text {
+  padding: 20px;
+
+  .h3 {
+    margin: 0 0 20px;
+  }
+}
+
+.panel-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+@media (min-width: 901px){
+  .panel-wrapper{ display:grid; overflow:hidden; }
+
+  .panel{
+    display:grid !important;
+    grid-template-columns:1fr 1fr;
+    grid-area:1/1;
+    opacity:0;
+    transform:translateY(18px) scale(.97);
+    pointer-events:none;
+    z-index:1;
+    transition:opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1);
+  }
+  .panel.is-active{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+    z-index:2;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .panel{ transition:none; }
+  }
+}
+
+@media (max-width: 900px){
+  .tabs{ display:none; }
+
+  .panel{
+    display:flex !important;
+    flex-direction:column;
+    gap:28px;
+    padding:24px;
+    border-radius:20px;
+    margin:0 0 20px;
+  }
+  .panel + .panel{ margin-top:0; }
+
+  .panel-visual{
+    order:-1;
+    aspect-ratio:1/0.95;
+  }
+
+  .panel-text{ max-width:none; }
+
+  .Button {
+    width:100%;
+    justify-content:center;
+  }
+}
+
+@media (max-width: 640px) {
+  .Features {
+    padding: 32px 20px;
+  }
+}

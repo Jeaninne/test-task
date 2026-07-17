@@ -1,0 +1,311 @@
+@use "../_base/mixin" as *;
+@use "../_style/variables" as *;
+@use "../_style/typography" as *;
+
+$breakpoint-nav: 900px;
+$breakpoint-mobile: 560px;
+
+.Nav {
+  position: fixed;
+  right: 40px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  transition: background-color 200ms ease-out;
+  padding: 8px;
+
+  &--open,
+  &--scrolled {
+    background-color: var(--color-bg-secondary);
+
+    .Button {
+      background-color: var(--color-button-primary);
+      background-image: var(--gradient-dark);
+      color: var(--color-text-secondary);
+    }
+
+    .Button:hover {
+      background-image: none;
+      background-color: var(--color-button-primary-hover);
+    }
+  }
+
+  &--open {
+    .NavItem__toggle:not([aria-expanded='true']),
+    .NavItem__link {
+      color: var(--color-text-tertiary);
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .Button {
+    padding: 13px 22px;
+    font-size: var(--font-size-s);
+    font-weight: 600;
+  }
+}
+
+.NavItem {
+  &__toggle,
+  &__link {
+    @include button-reset;
+    @include flex-center;
+    @include focus-ring;
+
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: var(--font-size-s);
+    text-transform: uppercase;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+
+    &:hover {
+      background-color: var(--color-text-secondary);
+    }
+
+    &[aria-expanded='true'] {
+      background-color: var(--color-bg);
+    }
+  }
+}
+
+.NavItem__icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background-color: currentColor;
+    transform: translate(-50%, -50%);
+    transition: opacity 150ms ease-out;
+  }
+
+  &::before {
+    width: 100%;
+    height: 2px;
+  }
+
+  &::after {
+    width: 2px;
+    height: 100%;
+  }
+}
+
+.NavItem__toggle[aria-expanded='true'] .NavItem__icon::after {
+  opacity: 0;
+}
+
+.NavPanel {
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  top: 76px;
+  right: 0;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 32px;
+    list-style: none;
+    border-radius: 20px;
+    background-color: var(--color-bg-secondary);
+  }
+
+  &__item {
+    @include focus-ring;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    background-color: var(--color-nav-button);
+    cursor: pointer;
+    transition: background-color 200ms ease-out;
+
+    &:hover {
+      background-color: var(--color-nav-button-hover);
+      color: var(--color-nav-button-hover-text);
+
+      .NavPanel__icon-additional {
+        color: var(--color-nav-button-hover-text);
+      }
+    }
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  &__item--external {
+    justify-content: space-between;
+  }
+
+  &__external {
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    color: var(--color-text-secondary);
+  }
+}
+
+.Overlay {
+  background-color: var(--color-overlay);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.Nav__mobileToggle {
+  @include button-reset;
+  @include flex-center;
+  @include focus-ring;
+
+  display: none;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  order: -1;
+
+  @media (max-width: $breakpoint-nav) {
+    display: flex;
+  }
+}
+
+.Nav__mobileToggle {
+  background-color: var(--color-bg);
+}
+
+.Nav__mobileToggleIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.Nav__mobileToggleIcon--close {
+  display: none;
+}
+
+.Nav__mobileToggle[aria-expanded='true'] {
+  .Nav__mobileToggleIcon--menu { display: none; }
+  .Nav__mobileToggleIcon--close { display: block; }
+}
+
+@media (max-width: $breakpoint-nav) {
+  .Nav__list {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: 40px;
+    right: 40px;
+    bottom: 12px;
+    z-index: 100;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 24px 20px 32px;
+    overflow-y: auto;
+    border-radius: 20px;
+    background-color: var(--color-bg-secondary);
+  }
+
+  .Nav--mobileOpen {
+    background-color: var(--color-bg-secondary);
+    border-radius: 20px;
+    left: 40px;
+    right: 40px;
+
+    .Nav__mobileToggle {
+      background-color: var(--color-bg);
+      flex-grow: 1;
+    }
+
+    .Button {
+      background-color: var(--color-button-primary);
+      background-image: var(--gradient-dark);
+      color: var(--color-text-secondary);
+    }
+
+    .Button:hover {
+      background-image: none;
+      background-color: var(--color-button-primary-hover);
+    }
+  }
+
+  .Nav--mobileOpen .Nav__list {
+    display: flex;
+  }
+
+  .NavItem {
+    border-bottom: 1px solid var(--color-border-secondary);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .NavItem__toggle,
+  .NavItem__link {
+    width: 100%;
+    justify-content: space-between;
+    padding: 20px 4px;
+    font-size: 20px;
+    background-color: transparent !important;
+  }
+
+  .NavPanel {
+    position: static;
+    width: auto;
+    margin: 0 0 12px;
+    padding: 8px;
+    border-radius: 20px;
+    background-color: var(--color-background-primary);
+  }
+
+  .NavPanel__grid {
+    grid-template-columns: 1fr;
+    padding: 0;
+    background-color: transparent;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .Nav {
+    top: 8px;
+    right: 12px;
+  }
+
+  .Nav--mobileOpen, .Nav__list {
+    left: 12px;
+    right: 12px;
+  }
+}

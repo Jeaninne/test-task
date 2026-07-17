@@ -1,0 +1,105 @@
+@use "../_base/functions" as *;
+@use "../_base/mixin" as *;
+
+$font-primary: 'Poppins', sans-serif;
+
+$fw-medium:   500;
+$fw-semibold: 600;
+
+:root {
+  --font-size-xs: #{px-to-rem(12px)};
+  --font-size-s: #{px-to-rem(14px)};
+  --font-size-m: #{px-to-rem(16px)};
+}
+
+.h1, %h1 {
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  font-size: px-to-rem(40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+
+  @include respond(tablet) {
+    font-size: px-to-rem(96px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+}
+
+.h2, %h2 {
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  font-size: px-to-rem(32px);
+  line-height: 1.2;
+  letter-spacing: 0;
+
+  @include respond(tablet) {
+    font-size: px-to-rem(72px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+.h3, %h3 {
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  font-size: px-to-rem(28px);
+  line-height: 1.2;
+  letter-spacing: 0;
+
+  @include respond(tablet) {
+    font-size: px-to-rem(56px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+}
+
+.h4, %h4 {
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  font-size: px-to-rem(26px);
+  line-height: 1.2;
+  letter-spacing: 0;
+
+  @include respond(tablet) {
+    font-size: px-to-rem(40px);
+    line-height: 1;
+    letter-spacing: 0;
+  }
+}
+
+.body-1, %body-1 {
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  font-size: px-to-rem(16px);
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  @include respond(tablet) {
+    font-size: px-to-rem(20px);
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+}
+
+.body-2, %body-2 {
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  font-size: var(--font-size-s);
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  @include respond(tablet) {
+    font-size: px-to-rem(16px);
+    line-height: 1.5;
+    letter-spacing: 0.005em;
+  }
+}
+
+%text-button {
+  font-family: $font-primary;
+  font-weight: $fw-semibold;
+  font-size: px-to-rem(16px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
