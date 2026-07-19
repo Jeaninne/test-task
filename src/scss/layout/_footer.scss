@@ -12,7 +12,7 @@
 
   &__heading {
     margin: 0 0 20px;
-    font-size: 14px;
+    font-size: var(--font-size-s);
     font-weight: 500;
     color: var(--footer-heading-color);
   }
@@ -62,7 +62,7 @@
 .Footer__link {
   @include focus-ring;
 
-  font-size: 13px;
+  font-size: var(--font-size-s);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -93,7 +93,7 @@
   }
 
   &-arrow {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
   }
 }
 
@@ -138,7 +138,7 @@
 .Footer__copyright,
 .Footer__credit {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-m);
   color: var(--footer-muted-color);
 }
 

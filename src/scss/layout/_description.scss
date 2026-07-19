@@ -148,7 +148,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-bg);
 }
 
 .card__toggle .Circle:first-child {
@@ -181,13 +181,13 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-text-secondary);
 }
 
 .card__number .last4 {
   margin-left: 10px;
-  color: #fff;
-  font-size: 15px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-m);
   font-weight: 600;
   letter-spacing: 0.5px;
 }
@@ -203,7 +203,7 @@
   @extend %body-2;
 
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: var(--font-size-s);
   line-height: 1.4;
 }
 
@@ -287,6 +287,10 @@
 
   .card__number .dots {
     gap: 2px;
+  }
+
+  .card__number .last4 {
+    font-size: var(--font-size-xs);
   }
 
   .card__footer {

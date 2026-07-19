@@ -48,7 +48,6 @@ $breakpoint-mobile: 560px;
   .Button {
     padding: 13px 22px;
     font-size: var(--font-size-s);
-    font-weight: 600;
   }
 }
 
@@ -135,7 +134,7 @@ $breakpoint-mobile: 560px;
     padding: 4px;
     border-radius: 12px;
     font-weight: 600;
-    font-size: 13px;
+    font-size: var(--font-size-s);
     text-transform: uppercase;
     background-color: var(--color-nav-button);
     cursor: pointer;
@@ -193,7 +192,7 @@ $breakpoint-mobile: 560px;
   padding: 12px 20px;
   border-radius: 20px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--font-size-s);
   text-transform: uppercase;
   order: -1;
 
